@@ -1,6 +1,6 @@
 # LUMEN — COPYRIGHT & INTELLECTUAL PROPERTY NOTICE
 
-Copyright © 2026 [MEHDI ALIREZA]. All Rights Reserved.
+Copyright © 2026 MEHDI ALIREZA. All Rights Reserved.
 
 LUMEN is an independent philosophical, educational, and cultural initiative.
 
