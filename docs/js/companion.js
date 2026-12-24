@@ -17,6 +17,10 @@ function changeProvider() {
   $("model").value = "";
   $("base").value = preset().base;
   $("key-row").hidden = !preset().key && preset().id !== "custom";
+  // Opens the provider's own page in a new tab. Local programs need no key, so they offer the download instead.
+  $("get-row").hidden = !preset().get;
+  if (preset().get) $("get").href = preset().get;
+  $("get").textContent = preset().key ? "Get Key" : "Get the App (no key needed)";
 }
 $("provider").addEventListener("change", changeProvider);
 $("base").addEventListener("input", () => ($("key").value = ""));
