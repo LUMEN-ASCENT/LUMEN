@@ -9,3 +9,4 @@ nav{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;font-size
 a{color:#7a5416;text-underline-offset:.2em}h1,h2{color:#171c4a;line-height:1.25}h2{color:#7a5416}:focus-visible{outline:3px solid #7a5416;outline-offset:3px}
 details{margin-block:1rem;font-size:1.05rem}summary{cursor:pointer}h2{scroll-margin-top:1rem}
 .review{border:1px solid;padding:.5rem;text-align:center;font-size:.9rem}
+.brand{display:block;width:9rem;margin:0 auto .5rem}.brand img{display:block;width:100%}
