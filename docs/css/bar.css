@@ -1,0 +1,34 @@
+/* Fixed top bar, shared by the site pages and the book reader. --bar is its exact height. */
+:root { --bar: 7.5rem; }
+html { padding-top: var(--bar); scroll-padding-top: var(--bar); }
+.bar { position: fixed; inset: 0 0 auto; z-index: 10; height: var(--bar); display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 0 max(1rem, 50% - 37rem); background: #0b1030; border-bottom: 1px solid #e3b75b77; box-shadow: 0 4px 18px #0006; font: 1.25rem/1.5 Garamond, "EB Garamond", Georgia, serif; }
+.bar .brand { display: flex; flex: none; align-items: center; gap: 0.75rem; text-decoration: none; color: #f3cd72; }
+.bar .logo { width: 6.5rem; height: 6.5rem; }
+.bar .brand span { white-space: nowrap; font-size: 2.1rem; font-weight: 700; letter-spacing: 0.1em; }
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .bar .brand span { background: linear-gradient(#fff6dc 15%, #f3cd72 55%, #cf9a35); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 10px #e3b75b66); }
+}
+.bar nav { display: flex; flex-wrap: nowrap; justify-content: flex-start; gap: 1.25rem; min-width: 0; margin: 0; padding: 0.4rem 0.25rem; overflow-x: auto; white-space: nowrap; font-size: inherit; scrollbar-width: thin; scrollbar-color: #e3b75b88 transparent; overscroll-behavior-x: contain; }
+.bar nav a { flex: none; color: #fff6dc; text-decoration: none; text-underline-offset: 0.2em; }
+.bar nav a[aria-current] { color: #e3b75b; text-decoration: underline; }
+.bar :focus-visible { outline: 3px solid #e3b75b; outline-offset: -3px; }
+@media (max-width: 77rem) {
+  :root { --bar: 8.25rem; }
+  .bar { flex-direction: column; align-items: stretch; justify-content: center; gap: 0.25rem; }
+  .bar .logo { width: 4.75rem; height: 4.75rem; }
+  .bar .brand span { font-size: 1.75rem; }
+}
+@media (max-width: 30rem) {
+  .bar .brand { gap: 0.5rem; }
+  .bar .brand span { font-size: 1.4rem; letter-spacing: 0.08em; }
+}
+/* Short screens, such as a phone held sideways. */
+@media (max-height: 30rem) {
+  :root { --bar: 5.5rem; }
+  .bar .logo { width: 2.75rem; height: 2.75rem; }
+  .bar .brand span { font-size: 1.25rem; }
+}
+@media print {
+  html { padding-top: 0; }
+  .bar { display: none; }
+}
