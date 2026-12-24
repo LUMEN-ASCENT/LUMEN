@@ -27,19 +27,13 @@ html { padding-top: var(--bar); scroll-padding-top: var(--bar); }
   .bar .brand { gap: 0.5rem; }
   .bar .brand span { font-size: 1.4rem; letter-spacing: 0.08em; }
 }
-/* Phones: the whole menu is visible on wrapped lines, with no sideways scrolling. */
+/* Phones: one row of menu tabs that swipes sideways over a see-through scrollbar. */
 @media (max-width: 48rem) and (min-height: 30.0625rem) {
-  :root { --bar: 7.5rem; }
+  :root { --bar: 6.5rem; }
   .bar { gap: 0.15rem; padding: 0 0.75rem; }
   .bar .brand { justify-content: center; }
   .bar .logo { width: 3.25rem; height: 3.25rem; }
-  .bar nav { flex-wrap: wrap; justify-content: center; gap: 0 0.7rem; padding: 0.15rem 0; overflow: visible; font-size: 1rem; }
-  .bar nav a { padding: 0.05rem 0; }
-}
-@media (max-width: 22rem) and (min-height: 30.0625rem) {
-  :root { --bar: 8rem; }
-  .bar .logo { width: 2.75rem; height: 2.75rem; }
-  .bar nav { column-gap: 0.55rem; }
+  .bar nav { flex-wrap: nowrap; justify-content: flex-start; gap: 1.1rem; padding: 0.25rem 0 0.4rem; overflow-x: auto; font-size: 1.05rem; -webkit-overflow-scrolling: touch; }
 }
 /* Short screens, such as a phone held sideways. */
 @media (max-height: 30rem) {
@@ -50,4 +44,14 @@ html { padding-top: var(--bar); scroll-padding-top: var(--bar); }
 @media print {
   html { padding-top: 0; }
   .bar { display: none; }
+}
+
+/* Titles and topics wrap between whole words only, with evenly balanced lines. */
+html :is(h1, h2, h3, h4, summary, details li, .center) { overflow-wrap: normal; word-break: normal; -webkit-hyphens: manual; hyphens: manual; }
+html :is(h1, h2, h3, h4, summary) { text-wrap: balance; }
+@media (max-width: 40rem) {
+  html h1 { font-size: clamp(1.5rem, 8vw, 2.5rem); line-height: 1.2; }
+  html h2 { font-size: clamp(1.3rem, 6.2vw, 1.8rem); }
+  html h3 { font-size: clamp(1.15rem, 5.4vw, 1.5rem); }
+  html body:has(> main article) { border-width: 14px; padding-inline: 0.5rem; }
 }
