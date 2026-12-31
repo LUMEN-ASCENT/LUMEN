@@ -11,13 +11,28 @@
   }
   if (!chunks.length) return;
 
-  const load = (s, k, d) => { try { return window[s].getItem(k) ?? d; } catch { return d; } };
-  const save = (s, k, v) => { try { window[s].setItem(k, v); } catch {} };
-  const link = (label) => [...document.querySelectorAll('nav a[href^="part"]')].find((a) => a.textContent === label)?.getAttribute("href");
+  const load = (s, k, d) => {
+    try {
+      return window[s].getItem(k) ?? d;
+    } catch {
+      return d;
+    }
+  };
+  const save = (s, k, v) => {
+    try {
+      window[s].setItem(k, v);
+    } catch {
+      /* storage may be blocked */
+    }
+  };
+  const link = (label) =>
+    [...document.querySelectorAll('nav a[href^="part"]')].find((a) => a.textContent === label)?.getAttribute("href");
 
   const icon = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
-  const PLAY = "M8 5v14l11-7z", PAUSE = "M6 5h4v14H6zM14 5h4v14h-4z";
-  const button = (id, label, d) => `<button type="button" data-a="${id}" aria-label="${label}" title="${label}">${icon(d)}</button>`;
+  const PLAY = "M8 5v14l11-7z",
+    PAUSE = "M6 5h4v14H6zM14 5h4v14h-4z";
+  const button = (id, label, d) =>
+    `<button type="button" data-a="${id}" aria-label="${label}" title="${label}">${icon(d)}</button>`;
 
   const bar = document.createElement("section");
   bar.className = "ra";
@@ -33,8 +48,15 @@
   document.body.classList.add("has-ra");
 
   const $ = (q) => bar.querySelector(q);
-  const set = { volume: load("localStorage", "ra-volume", "1"), rate: load("localStorage", "ra-rate", "1"), voice: load("localStorage", "ra-voice", "") };
-  let at = 0, playing = false, token = 0, marked;
+  const set = {
+    volume: load("localStorage", "ra-volume", "1"),
+    rate: load("localStorage", "ra-rate", "1"),
+    voice: load("localStorage", "ra-voice", ""),
+  };
+  let at = 0,
+    playing = false,
+    token = 0,
+    marked;
 
   function show() {
     $(".ra-seek").value = at;
@@ -50,12 +72,16 @@
     marked.classList.add("ra-now");
     marked.scrollIntoView({ block: "center" });
   }
-  function halt() { token++; playing = false; synth.cancel(); }
+  function halt() {
+    token++;
+    playing = false;
+    synth.cancel();
+  }
   function speak() {
     halt();
     playing = true;
     const mine = token;
-    const u = new SpeechSynthesisUtterance(chunks[at].text);
+    const u = new window.SpeechSynthesisUtterance(chunks[at].text);
     u.lang = "en";
     u.rate = +set.rate;
     u.volume = +set.volume;
@@ -63,35 +89,74 @@
     if (v) u.voice = v;
     u.onend = () => {
       if (mine !== token) return;
-      if (at < chunks.length - 1) { at++; speak(); return; }
+      if (at < chunks.length - 1) {
+        at++;
+        speak();
+        return;
+      }
       playing = false;
       const href = link("Next");
-      if (href) { save("sessionStorage", "ra-auto", "1"); location.href = href; } else show();
+      if (href) {
+        save("sessionStorage", "ra-auto", "1");
+        location.href = href;
+      } else show();
     };
-    u.onerror = () => { if (mine === token) { playing = false; show(); } };
+    u.onerror = () => {
+      if (mine === token) {
+        playing = false;
+        show();
+      }
+    };
     synth.speak(u);
     mark();
     show();
   }
   function go(i) {
     at = Math.max(0, Math.min(chunks.length - 1, i));
-    if (playing) speak(); else { mark(); show(); }
+    if (playing) speak();
+    else {
+      mark();
+      show();
+    }
   }
 
   const actions = {
-    play: () => { if (playing) { halt(); show(); } else speak(); },
+    play: () => {
+      if (playing) {
+        halt();
+        show();
+      } else speak();
+    },
     back: () => go(at - 1),
     next: () => go(at + 1),
-    stop: () => { halt(); at = 0; marked?.classList.remove("ra-now"); show(); },
-    prevPart: () => { const h = link("Previous"); if (h) location.href = h; },
-    nextPart: () => { const h = link("Next"); if (h) location.href = h; },
-    more: () => { const p = $(".ra-set"); p.hidden = !p.hidden; $(".ra-more").setAttribute("aria-expanded", !p.hidden); },
+    stop: () => {
+      halt();
+      at = 0;
+      marked?.classList.remove("ra-now");
+      show();
+    },
+    prevPart: () => {
+      const h = link("Previous");
+      if (h) location.href = h;
+    },
+    nextPart: () => {
+      const h = link("Next");
+      if (h) location.href = h;
+    },
+    more: () => {
+      const p = $(".ra-set");
+      p.hidden = !p.hidden;
+      $(".ra-more").setAttribute("aria-expanded", !p.hidden);
+    },
   };
   bar.addEventListener("click", (e) => actions[e.target.closest("[data-a]")?.dataset.a]?.());
   $(".ra-seek").addEventListener("change", (e) => go(+e.target.value));
   article.addEventListener("dblclick", (e) => {
     const i = chunks.findIndex((c) => c.el.contains(e.target));
-    if (i >= 0) { at = i; speak(); }
+    if (i >= 0) {
+      at = i;
+      speak();
+    }
   });
 
   function voices() {
@@ -114,5 +179,8 @@
   percent();
   show();
   addEventListener("pagehide", halt);
-  if (load("sessionStorage", "ra-auto", "") === "1") { save("sessionStorage", "ra-auto", ""); speak(); }
+  if (load("sessionStorage", "ra-auto", "") === "1") {
+    save("sessionStorage", "ra-auto", "");
+    speak();
+  }
 })();
